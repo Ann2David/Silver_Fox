@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -26,14 +25,15 @@
     .loader-track{height:1px;background:#555;overflow:hidden}
     .loader-bar{height:100%;width:0;background:var(--accent)}
     .loader-number{font:800 clamp(54px,12vw,100px)/1 Manrope,sans-serif;letter-spacing:-.08em;margin-top:18px}
-    .nav{position:fixed;z-index:100;top:0;left:0;width:100%;padding:24px var(--pad);display:flex;justify-content:space-between;align-items:center;color:var(--ink);mix-blend-mode:normal}
+    .nav{position:fixed;z-index:100;top:0;left:0;width:100%;padding:24px var(--pad);display:flex;justify-content:space-between;align-items:center;color:var(--ink);background:linear-gradient(180deg,rgba(247,246,242,.95),rgba(233,231,226,.85));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(23,23,21,.08);box-shadow:0 10px 30px rgba(0,0,0,.14);transition:background .3s,box-shadow .3s,color .3s}
+    body.menu-open .nav{background:transparent;color:var(--white);border-color:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
     .brand{font:800 18px Manrope,sans-serif;letter-spacing:-.06em}
     .brand span{color:#85847d}
     .nav-right{display:flex;align-items:center;gap:34px;font-size:12px;text-transform:uppercase;letter-spacing:.1em}
     .nav-link{position:relative}
     .nav-link:after{content:"";position:absolute;left:0;bottom:-5px;width:100%;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .35s}
     .nav-link:hover:after{transform:scaleX(1);transform-origin:left}
-    .menu-toggle{border:0;background:none;display:flex;align-items:center;gap:12px;text-transform:uppercase;font-size:12px;letter-spacing:.1em;cursor:pointer}
+    .menu-toggle{border:0;background:none;color:inherit;display:flex;align-items:center;gap:12px;text-transform:uppercase;font-size:12px;letter-spacing:.1em;cursor:pointer}
     .menu-icon{width:30px;height:30px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;position:relative}
     .menu-icon:before,.menu-icon:after{content:"";position:absolute;width:10px;height:1px;background:currentColor;transition:transform .3s}
     .menu-icon:after{transform:translateY(4px)}
@@ -71,7 +71,7 @@
     .hero-portrait:hover img{filter:grayscale(0%);transform:scale(1.06)}
     .hero-portrait figcaption{position:absolute;left:12px;bottom:12px;color:white;font-size:9px;letter-spacing:.13em;text-shadow:0 1px 8px #000;text-transform:uppercase}
     .hero-portrait.photo-missing{background:linear-gradient(145deg,#b7b4ac,#77766f);border:1px dashed rgba(23,23,21,.35)}
-    .hero-portrait.photo-missing:after{content:"ADD YOUR PHOTO\\A ann-photo.jpg";white-space:pre;position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-size:11px;line-height:1.8;letter-spacing:.12em;color:#272722}
+    .hero-portrait.photo-missing:after{content:"ADD YOUR PHOTO\A ann-photo.jpg";white-space:pre;position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-size:11px;line-height:1.8;letter-spacing:.12em;color:#272722}
     .section{padding:clamp(100px,15vw,190px) var(--pad)}
     .section-head{display:flex;justify-content:space-between;align-items:flex-start;gap:30px;margin-bottom:65px}
     .section-kicker{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
@@ -82,13 +82,11 @@
     .work-intro h2{font:700 clamp(52px,9vw,120px)/.9 Manrope,sans-serif;letter-spacing:-.085em}
     .work-intro p{max-width:280px;color:#aaa99f;font-size:13px;line-height:1.6}
     .project-list{border-top:1px solid #55554f}
-    .project{display:grid;grid-template-columns:70px 1fr 220px 50px;gap:20px;align-items:center;padding:26px 0;border-bottom:1px solid #55554f;position:relative;transition:padding .4s;min-height:120px}
+    .project{display:grid;grid-template-columns:70px 1fr 220px;gap:20px;align-items:center;padding:26px 0;border-bottom:1px solid #55554f;position:relative;transition:padding .4s;min-height:120px}
     .project:hover{padding-left:18px;padding-right:18px}
     .project-no,.project-type,.project-year{font-size:11px;color:#999990;letter-spacing:.08em;text-transform:uppercase}
     .project-name{font:700 clamp(28px,5vw,62px)/1 Manrope,sans-serif;letter-spacing:-.07em;transition:color .3s}
     .project:hover .project-name{color:var(--accent)}
-    .project-arrow{width:42px;height:42px;border:1px solid #55554f;border-radius:50%;display:grid;place-items:center;font-size:20px;transition:background .3s,color .3s,transform .3s}
-    .project:hover .project-arrow{background:var(--accent);color:var(--ink);transform:rotate(45deg)}
     .project-preview{position:fixed;z-index:5;pointer-events:none;width:min(34vw,420px);height:min(27vw,300px);right:12%;top:50%;transform:translateY(-50%) scale(.8);opacity:0;overflow:hidden;background:#34342f;transition:opacity .25s,transform .35s}
     .project-preview.show{opacity:1;transform:translateY(-50%) scale(1)}
     .project-preview img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
@@ -124,7 +122,7 @@
       .nav{padding-top:18px;padding-bottom:18px}.nav-right .nav-link{display:none}
       .hero{padding-top:130px}.hero-title{font-size:clamp(66px,16vw,130px);margin:100px 0 55px}.hero-orbit{right:3%;top:32%;width:210px}.hero-portrait{right:7%;top:27%;width:clamp(145px,28vw,220px);height:clamp(195px,38vw,300px)}.hero-sticker{right:13%;top:45%;width:62px;height:62px}
       .hero-meta{grid-template-columns:1fr 1fr}.hero-meta .scroll-note{display:none}
-      .work-intro{display:block}.work-intro p{margin-top:25px}.project{grid-template-columns:35px 1fr 35px;gap:12px;min-height:95px}.project-type,.project-year{display:none}.project-preview{display:none}
+      .work-intro{display:block}.work-intro p{margin-top:25px}.project{grid-template-columns:35px 1fr;gap:12px;min-height:95px}.project-type,.project-year{display:none}.project-preview{display:none}
       .about{grid-template-columns:1fr;gap:45px}.about-heading{max-width:500px}
       .experience-row{grid-template-columns:1fr 1fr}.experience-row p{grid-column:1/-1}
       .contact-bottom{align-items:flex-start;flex-direction:column}.footer-line{padding-top:60px}
@@ -172,7 +170,7 @@
       <a href="#about"><span>About me</span></a>
       <a href="#contact"><span>Contact</span></a>
     </div>
-    <div class="menu-bottom"><span>Abuja, Nigeria</span><span>Available for opportunities</span><span>© Ann David 2026</span></div>
+    <div class="menu-bottom"><span>Abuja, Nigeria</span><span>Available for opportunities</span><span>© Ann David 2025</span></div>
   </div>
 
   <main id="home">
@@ -184,17 +182,16 @@
       <div class="hero-orbit"></div>
       <figure class="hero-portrait" aria-label="Portrait of Ann David">
         <img src="face card 1.jpeg" alt="Ann David" onerror="this.style.display='none'; this.parentElement.classList.add('photo-missing')">
-       
       </figure>
-    
+
       <h1 class="hero-title">
         <span class="line"><span>ANN</span></span>
         <span class="line"><span><em>DAVID.</em></span></span>
       </h1>
       <div class="hero-meta">
         <p>Frontend Developer<br>with a focus on thoughtful design,<br>interaction &amp; development.</p>
-        <p class="scroll-note">Scroll to explore<br>↓</p>
-        <p class="location">Based in Nigeria<br>Working worldwide ↗</p>
+        <p class="scroll-note">Scroll to explore</p>
+        <p class="location">Based in Nigeria<br>Working worldwide</p>
       </div>
     </section>
 
@@ -206,22 +203,22 @@
       </div>
       <div class="project-list">
         <a class="project" href="https://melanblvd.netlify.app/" target="_blank" rel="noreferrer" data-image="beauty.png">
-          <span class="project-no">01</span><span class="project-name">Melan Blvd</span><span class="project-type">Web Development</span><span class="project-arrow">↗</span>
+          <span class="project-no">01</span><span class="project-name">Melan Blvd</span><span class="project-type">Web Development</span>
         </a>
         <a class="project" href="https://mikej.netlify.app/" target="_blank" rel="noreferrer" data-image="silport.png">
-          <span class="project-no">02</span><span class="project-name">Mike J</span><span class="project-type">>Brand / E-commerce</span><span class="project-arrow">↗</span>
+          <span class="project-no">02</span><span class="project-name">Mike J</span><span class="project-type">Brand / E-commerce</span>
         </a>
         <a class="project" href="https://tochiarchportfolio.netlify.app/" target="_blank" rel="noreferrer" data-image="Portfolioshot.png">
-          <span class="project-no">03</span><span class="project-name">Tochi Architects</span><span class="project-type">Portfolio Website</span><span class="project-arrow">↗</span>
+          <span class="project-no">03</span><span class="project-name">Tochi Architects</span><span class="project-type">Portfolio Website</span>
         </a>
         <a class="project" href="https://jayzyoghurt.netlify.app/" target="_blank" rel="noreferrer" data-image="jy.png">
-          <span class="project-no">04</span><span class="project-name">Jayzy Yoghurt</span><span class="project-type">Brand / E-commerce</span><span class="project-arrow">↗</span>
+          <span class="project-no">04</span><span class="project-name">Jayzy Yoghurt</span><span class="project-type">Brand / E-commerce</span>
         </a>
         <a class="project" href="https://soldiersofchrist.netlify.app/" target="_blank" rel="noreferrer" data-image="SOCPROJECT.png">
-          <span class="project-no">05</span><span class="project-name">Soldiers of Christ</span><span class="project-type">Community Platform</span><span class="project-arrow">↗</span>
+          <span class="project-no">05</span><span class="project-name">Soldiers of Christ</span><span class="project-type">Community Platform</span>
         </a>
-         <a class="project" href="https://therendertheoryacademy.com.ng/" target="_blank" rel="noreferrer" data-image="RenTHe.png">
-          <span class="project-no">06</span><span class="project-name">The Render Theory Academy</span><span class="project-type">Academy Platform</span><span class="project-arrow">↗</span>
+        <a class="project" href="https://therendertheoryacademy.com.ng/" target="_blank" rel="noreferrer" data-image="RenTHe.png">
+          <span class="project-no">06</span><span class="project-name">The Render Theory Academy</span><span class="project-type">Academy Platform</span>
         </a>
       </div>
       <div class="project-preview" id="projectPreview"><img src="" alt="Project preview"></div>
@@ -247,7 +244,7 @@
     </section>
 
     <section class="experience section">
-      <div class="section-head"><p class="section-kicker"> Experience</p><p class="section-index">Where I've been building</p></div>
+      <div class="section-head"><p class="section-kicker">Experience</p><p class="section-index">Where I've been building</p></div>
       <div class="experience-row reveal">
         <time>Nov 2025 — Present</time><h3>Web Developer</h3><p>Sogrova · Remote<br>Developing and maintaining responsive web experiences and supporting frontend development workflows.</p>
       </div>
@@ -260,15 +257,15 @@
       <div class="section-head"><p class="section-kicker">Get in touch</p><p class="section-index">Have a good one in mind?</p></div>
       <h2 class="contact-title reveal">Let’s make<br><span>it happen.</span></h2>
       <div class="contact-bottom">
-        <a class="contact-email" href="mailto:annapauladav@gmail.com">annapauladav@gmail.com ↗</a>
+        <a class="contact-email" href="mailto:annapauladav@gmail.com">annapauladav@gmail.com</a>
         <div class="socials">
-          <a href="https://www.linkedin.com/in/ann-david-a918b61b2/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
-          <a href="https://github.com/Ann2David" target="_blank" rel="noreferrer">GitHub ↗</a>
-          <a href="https://www.instagram.com/_silver.fox_/" target="_blank" rel="noreferrer">Instagram ↗</a>
-          <a href="https://www.tiktok.com/@iam_d.a.c" target="_blank" rel="noreferrer">TikTok ↗</a>
+          <a href="https://www.linkedin.com/in/ann-david-a918b61b2/" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a href="https://github.com/Ann2David" target="_blank" rel="noreferrer">GitHub</a>
+          <a href="https://www.instagram.com/_silver.fox_/" target="_blank" rel="noreferrer">Instagram</a>
+          <a href="https://www.tiktok.com/@iam_d.a.c" target="_blank" rel="noreferrer">TikTok</a>
         </div>
       </div>
-      <div class="footer-line"><span>© 2025 Ann David — Silver Fox</span><span>Designed &amp; developed with intention</span><a href="#home">Back to top ↑</a></div>
+      <div class="footer-line"><span>© 2025 Ann David — Silver Fox</span><span>Designed &amp; developed with intention</span><a href="#home">Back to top</a></div>
     </section>
   </main>
 
